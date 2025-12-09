@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test E2E Encryption - Smart Service</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <h1>🔐 Test Chiffrement End-to-End</h1>
+      <p>Démonstration de cryptographie RSA avec Express.js</p>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs">
+      <button class="tab-button active" data-tab="generate">
+        🔑 Générer les clés
+      </button>
+      <button class="tab-button" data-tab="encrypt">
+        🔐 Chiffrer un message
+      </button>
+      <button class="tab-button" data-tab="decrypt">
+        🔓 Déchiffrer un message
+      </button>
+      <button class="tab-button" data-tab="demo">
+        🎬 Démonstration complète
+      </button>
+    </nav>
+
+    <!-- TAB 1: Generate Keys -->
+    <section id="generate" class="tab-content active">
+      <h2>Étape 1: Générer les clés RSA</h2>
+      <div class="form-group">
+        <label for="gen-company-name">Nom de l'entreprise:</label>
+        <input 
+          type="text" 
+          id="gen-company-name" 
+          placeholder="Ex: TechCompany"
+          value="TestCompany"
+        >
+      </div>
+      <div class="form-group">
+        <label for="gen-password">Mot de passe (min 6 caractères):</label>
+        <input 
+          type="password" 
+          id="gen-password" 
+          placeholder="Ex: SecurePassword123"
+          value="test_password"
+        >
+      </div>
+      <button onclick="generateKeys()" class="btn btn-primary">
+        Générer les clés RSA 🔑
+      </button>
+      <div id="gen-result" class="result"></div>
+    </section>
+
+    <!-- TAB 2: Encrypt -->
+    <section id="encrypt" class="tab-content">
+      <h2>Étape 2: Chiffrer un message (Backend)</h2>
+      <div class="form-group">
+        <label for="enc-company-name">Nom de l'entreprise:</label>
+        <input 
+          type="text" 
+          id="enc-company-name" 
+          placeholder="Ex: TechCompany"
+          value="TestCompany"
+        >
+      </div>
+      <div class="form-group">
+        <label for="enc-message">Message à chiffrer:</label>
+        <textarea 
+          id="enc-message" 
+          rows="4"
+          placeholder="Entrez le message secret..."
+        >Ceci est un message confidentiel pour Smart Service!</textarea>
+      </div>
+      <button onclick="encryptMessage()" class="btn btn-primary">
+        Chiffrer le message 🔐
+      </button>
+      <div id="enc-result" class="result"></div>
+    </section>
+
+    <!-- TAB 3: Decrypt -->
+    <section id="decrypt" class="tab-content">
+      <h2>Étape 3: Déchiffrer un message (Entreprise)</h2>
+      <div class="form-group">
+        <label for="dec-company-name">Nom de l'entreprise:</label>
+        <input 
+          type="text" 
+          id="dec-company-name" 
+          placeholder="Ex: TechCompany"
+          value="TestCompany"
+        >
+      </div>
+      <div class="form-group">
+        <label for="dec-password">Mot de passe (clé privée):</label>
+        <input 
+          type="password" 
+          id="dec-password" 
+          placeholder="Le même que lors de la génération"
+          value="test_password"
+        >
+      </div>
+      <div class="form-group">
+        <label for="dec-encrypted">Message chiffré:</label>
+        <textarea 
+          id="dec-encrypted" 
+          rows="4"
+          placeholder="Collez le message chiffré ici..."
+        ></textarea>
+      </div>
+      <button onclick="decryptMessage()" class="btn btn-primary">
+        Déchiffrer le message 🔓
+      </button>
+      <div id="dec-result" class="result"></div>
+    </section>
+    
+    
+    <!-- TAB 4: Demo -->
+    <section id="demo" class="tab-content">
+      <h2>🎬 Démonstration complète</h2>
+      <p>Cliquez pour exécuter automatiquement le flux complet E2E.</p>
+      <button onclick="runFullDemo()" class="btn btn-success">
+        Lancer la démo 🚀
+      </button>
+      <div id="demo-result" class="result"></div>
+    </section>
+
+    <!-- Info Box -->
+    <aside class="info-box">
+      <h3>💡 Comment ça fonctionne?</h3>
+      <ol>
+        <li><strong>Génération:</strong> L'entreprise génère une paire RSA (clé publique + privée)</li>
+        <li><strong>Partage:</strong> La clé publique est envoyée au backend (seule partie non-secrète)</li>
+        <li><strong>Chiffrement:</strong> Le backend utilise la clé publique pour chiffrer les messages</li>
+        <li><strong>Déchiffrement:</strong> Seule l'entreprise (avec clé privée) peut déchiffrer</li>
+        <li><strong>Sécurité:</strong> Le backend ne peut jamais lire les messages, même s'il le veut!</li>
+      </ol>
+    </aside>
+
+    <!-- Status -->
+    <footer class="footer">
+      <p id="api-status">🟢 API Status: Vérification...</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
